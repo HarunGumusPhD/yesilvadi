@@ -20,9 +20,11 @@ export const leadSchema = z.object({
     .max(160)
     .optional()
     .or(z.literal('')),
-  unit_type: z.enum(['1+1', '2+1', '3+1', 'Belirsiz']).default('Belirsiz'),
+  unit_type: z
+    .enum(['Tip3', 'Tip4', 'Tip5', 'Belirsiz'])
+    .default('Belirsiz'),
   budget_range: z
-    .enum(['2.2M-3M', '3M-4M', '4M-5M', '5M-6.2M', 'Belirsiz'])
+    .enum(['Goruseyim', 'Nakit', 'Taksit', 'Kredi', 'Belirsiz'])
     .default('Belirsiz'),
   buyer_type: z
     .enum(['Genc_Cift', 'Buyuyen_Aile', 'Genis_Aile', 'Yatirimci', 'Gurbetci', 'Diger'])

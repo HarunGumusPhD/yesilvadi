@@ -221,7 +221,7 @@ export default function LeadForm() {
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-xs font-semibold uppercase tracking-wider text-brand-ink/60 mb-1">
-                        Daire Tipi
+                        İlgilendiğiniz Kat Planı
                       </label>
                       <select
                         name="unit_type"
@@ -230,15 +230,15 @@ export default function LeadForm() {
                         className="w-full px-4 py-3 rounded-xl border border-brand-ink/15 focus:border-brand-copper focus:ring-2 focus:ring-brand-copper/20 outline-none transition bg-white"
                       >
                         <option value="Belirsiz">Belirsiz</option>
-                        <option value="1+1">1+1</option>
-                        <option value="2+1">2+1</option>
-                        <option value="3+1">3+1</option>
+                        <option value="Tip3">Tip 3 — Net 91 m²</option>
+                        <option value="Tip4">Tip 4 — Net 50 m²</option>
+                        <option value="Tip5">Tip 5 — Net 86 m²</option>
                       </select>
                     </div>
 
                     <div>
                       <label className="block text-xs font-semibold uppercase tracking-wider text-brand-ink/60 mb-1">
-                        Bütçe
+                        Ödeme Tercihi
                       </label>
                       <select
                         name="budget_range"
@@ -246,11 +246,11 @@ export default function LeadForm() {
                         onChange={handleChange}
                         className="w-full px-4 py-3 rounded-xl border border-brand-ink/15 focus:border-brand-copper focus:ring-2 focus:ring-brand-copper/20 outline-none transition bg-white"
                       >
-                        <option value="Belirsiz">Belirsiz</option>
-                        <option value="2.2M-3M">2.2M - 3M TL</option>
-                        <option value="3M-4M">3M - 4M TL</option>
-                        <option value="4M-5M">4M - 5M TL</option>
-                        <option value="5M-6.2M">5M - 6.2M TL</option>
+                        <option value="Belirsiz">Belirtmek istemiyorum</option>
+                        <option value="Nakit">Nakit</option>
+                        <option value="Taksit">Taksit / Peşinat</option>
+                        <option value="Kredi">Konut kredisi</option>
+                        <option value="Goruseyim">Önce görüşelim</option>
                       </select>
                     </div>
                   </div>
