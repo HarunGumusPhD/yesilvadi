@@ -43,7 +43,11 @@ export default function LeadForm() {
         utm_campaign: params.get('utm_campaign') ?? undefined
       };
 
-      const res = await fetch('/api/leads', {
+      // Static export deploys to Hostinger shared hosting: the backend is
+      // a PHP file (public/api/leads.php) that ships alongside the HTML.
+      const endpoint =
+        process.env.NEXT_PUBLIC_LEADS_ENDPOINT ?? '/api/leads.php';
+      const res = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)

@@ -1,0 +1,24 @@
+<?php
+/**
+ * Yeşil Vadi Evleri — Database config for leads.php
+ *
+ * DEPLOY LOCATION:  one folder ABOVE public_html
+ *   e.g.  /home/u652235921/domains/gold-pheasant-242707.hostingersite.com/leads-config.php
+ *
+ * NOT inside public_html, so the file is never web-accessible.
+ *
+ * After uploading: rename to `leads-config.php` and fill in real values.
+ */
+
+return [
+    // --- MySQL (from Hostinger → Databases → MySQL Databases) ---
+    'db_host' => 'localhost',
+    'db_port' => 3306,
+    'db_name' => 'u652235921_yesilvadi',
+    'db_user' => 'u652235921_yesilvadi',
+    'db_pass' => 'REPLACE_WITH_REAL_PASSWORD',
+
+    // --- Rate limit (safe defaults) ---
+    'rate_limit_max'       => 10,     // max requests
+    'rate_limit_window_ms' => 60000,  // per 60 seconds
+];

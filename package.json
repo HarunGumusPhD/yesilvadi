@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:deploy": "next build && node scripts/build-deploy.mjs",
     "start": "next start",
     "lint": "next lint",
     "db:init": "node scripts/db-init.mjs",

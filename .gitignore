@@ -9,6 +9,16 @@ out/
 build/
 dist/
 
+# Deploy bundle (regenerated via `npm run build:deploy`)
+deploy/public_html/
+deploy/public_html.zip
+deploy/import.sql
+
+# Real PHP config (never commit live credentials)
+deploy/leads-config.php
+public_html/leads-config.php
+leads-config.php
+
 # Environment
 .env
 .env.local
