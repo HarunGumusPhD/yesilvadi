@@ -6,20 +6,20 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://yesilvadievleri.com
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Yeşil Vadi Evleri — Turgutlu Butik Yerleşke | Grand Step × Spilkent',
+    default: 'Yeşil Vadi Evleri — Turgutlu / Manisa Butik Yerleşke | Grand Step İnşaat',
     template: '%s | Yeşil Vadi Evleri'
   },
   description:
-    "Turgutlu'da doğanın kalbinde 116 dairelik butik yerleşke. 1+1, 2+1, 3+1 seçenekleri. Spilkent güvencesi, Grand Step İnşaat imzası. Proje turuna kayıt olun.",
+    "Turgutlu, Manisa'da doğayla iç içe butik yerleşke. 3 katlı modern bloklar, yüzme havuzu, yerden ısıtma, 7/24 güvenlik. Grand Step İnşaat güvencesiyle.",
   keywords: [
+    'Yeşil Vadi Evleri',
     'Turgutlu konut',
     'Manisa ev',
-    'Yeşil Vadi Evleri',
     'Grand Step İnşaat',
-    'Spilkent',
     'Turgutlu site',
-    'bahçeli daire Turgutlu',
-    '1+1 2+1 Turgutlu'
+    'Turgutlu havuzlu daire',
+    'Manisa butik yerleşke',
+    'Turgutlu yeni proje'
   ],
   authors: [{ name: 'Grand Step İnşaat' }],
   creator: 'Grand Step İnşaat',
@@ -29,15 +29,15 @@ export const metadata: Metadata = {
     locale: 'tr_TR',
     url: siteUrl,
     siteName: 'Yeşil Vadi Evleri',
-    title: "Doğanın kalbinde, Turgutlu'nun yeni butik vahası",
+    title: "Yeşil Vadi Evleri — Doğayla iç içe, huzurun tam merkezinde",
     description:
-      '116 dairelik butik yerleşke. Spilkent güvencesi, Grand Step imzası. 84 daireye özel fırsat.',
+      "Turgutlu'da butik yerleşke. Yüzme havuzu, yerden ısıtma, 7/24 güvenlik, kapalı otopark. Grand Step İnşaat güvencesiyle.",
     images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'Yeşil Vadi Evleri' }]
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Yeşil Vadi Evleri — Turgutlu Butik Yerleşke',
-    description: '116 dairelik butik yerleşke. Spilkent güvencesi.',
+    description: "Doğayla iç içe butik yerleşke. Grand Step İnşaat güvencesiyle.",
     images: ['/og-image.jpg']
   },
   robots: {
@@ -74,7 +74,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               '@type': 'RealEstateListing',
               name: 'Yeşil Vadi Evleri',
               description:
-                "Turgutlu'da 116 dairelik butik yerleşke. Grand Step İnşaat imzası, Spilkent güvencesi.",
+                "Turgutlu, Manisa'da doğayla iç içe butik yerleşke. Grand Step İnşaat güvencesiyle.",
               url: siteUrl,
               address: {
                 '@type': 'PostalAddress',
@@ -82,8 +82,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 addressRegion: 'Manisa',
                 addressCountry: 'TR'
               },
-              numberOfRooms: '1-3',
-              numberOfUnits: 116
+              provider: {
+                '@type': 'Organization',
+                name: 'Grand Step İnşaat',
+                url: 'https://grandstep.com.tr'
+              }
             })
           }}
         />

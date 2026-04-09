@@ -1,5 +1,5 @@
 export default function WhatsAppButton() {
-  const num = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? '905551112233';
+  const num = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? '905386818497';
   return (
     <a
       href={`https://wa.me/${num}?text=Merhaba%2C%20Ye%C5%9Fil%20Vadi%20Evleri%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.`}

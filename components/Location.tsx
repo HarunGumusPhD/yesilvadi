@@ -1,70 +1,84 @@
-import { MapPin, Clock, School, Hospital, ShoppingBag, Plane } from 'lucide-react';
+import { MapPin } from 'lucide-react';
 
 const distances = [
-  { icon: MapPin, label: 'Turgutlu Merkez', value: '5 dk' },
-  { icon: School, label: 'Okullar', value: '3-8 dk' },
-  { icon: Hospital, label: 'Devlet Hastanesi', value: '7 dk' },
-  { icon: ShoppingBag, label: 'Alışveriş Merkezleri', value: '10 dk' },
-  { icon: Clock, label: 'Manisa Merkez', value: '30 dk' },
-  { icon: Plane, label: 'İzmir ADB Havalimanı', value: '45 dk' }
+  { value: '2', unit: 'km', label: 'Turgutlu' },
+  { value: '30', unit: 'km', label: 'İzmir' },
+  { value: '30', unit: 'km', label: 'Manisa' }
 ];
 
 export default function Location() {
   return (
-    <section id="konum" className="py-24 bg-brand-sandLight">
-      <div className="container-x">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
-          <div>
-            <div className="section-kicker">Konum & Ulaşım</div>
-            <h2 className="section-title">Doğanın içinde, şehrin yanında.</h2>
-            <p className="text-lg text-brand-ink/70 leading-relaxed mb-10">
-              Yeşil Vadi Evleri, Turgutlu'nun doğal dokusuyla bilinen İrlamaz
-              mevkii yakınında konumlanmıştır. Şehrin gürültüsünden uzak, ama
-              ihtiyaç duyduğunuz her yere birkaç dakika mesafede.
-            </p>
-
-            <div className="grid grid-cols-2 gap-4">
-              {distances.map((d) => (
-                <div
-                  key={d.label}
-                  className="flex items-center gap-3 p-4 rounded-xl bg-white ring-1 ring-black/5"
-                >
-                  <div className="w-10 h-10 rounded-full bg-brand-forest/10 flex items-center justify-center flex-shrink-0">
-                    <d.icon className="w-5 h-5 text-brand-forest" />
-                  </div>
-                  <div>
-                    <div className="text-xs text-brand-ink/50 uppercase tracking-wider">
-                      {d.label}
-                    </div>
-                    <div className="font-serif text-lg text-brand-forest">
-                      {d.value}
-                    </div>
-                  </div>
+    <section id="konum" className="bg-white">
+      {/* Dark distance strip */}
+      <div className="bg-brand-forest py-16 px-6">
+        <div className="container-x">
+          <div className="flex flex-wrap items-center justify-center gap-0 max-w-5xl mx-auto divide-x divide-brand-copper/20">
+            {distances.map((d) => (
+              <div
+                key={d.label}
+                className="flex-1 min-w-[200px] px-10 py-8 text-center"
+              >
+                <div className="font-serif text-5xl font-bold text-brand-copper leading-none mb-2">
+                  {d.value}
                 </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Map placeholder */}
-          <div className="relative aspect-square rounded-3xl overflow-hidden bg-gradient-to-br from-brand-forest to-brand-forestDark shadow-2xl">
-            <div className="absolute inset-0 flex items-center justify-center text-white/60 text-sm">
-              <div className="text-center p-8">
-                <MapPin className="w-16 h-16 mx-auto mb-4 text-brand-sand" />
-                <div className="font-serif text-2xl text-white mb-2">Turgutlu</div>
-                <div className="text-white/70">İrlamaz mevkii yakını</div>
-                <div className="mt-6 text-xs text-white/50">
-                  İnteraktif harita yakında
+                <div className="text-xs text-white/50 mb-1">{d.unit}</div>
+                <div className="text-xs font-semibold tracking-[0.2em] uppercase text-white">
+                  {d.label}
                 </div>
               </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Map section */}
+      <div className="py-24">
+        <div className="container-x max-w-6xl">
+          <div className="flex items-center gap-5 mb-10">
+            <div>
+              <div className="section-kicker">Konum</div>
+              <h2 className="section-title !mb-0">Harita</h2>
             </div>
-            {/* Decorative grid */}
-            <div
-              className="absolute inset-0 opacity-20"
-              style={{
-                backgroundImage:
-                  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke='%23E8DFC8' stroke-width='0.5'%3E%3Cpath d='M20 0v40M0 20h40'/%3E%3C/g%3E%3C/svg%3E\")"
-              }}
-            />
+            <div className="flex-1 h-px bg-brand-sand" />
+          </div>
+
+          <div className="grid lg:grid-cols-[2fr_1fr] gap-8 items-stretch">
+            <div className="relative w-full h-[420px] overflow-hidden ring-1 ring-brand-sand">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3123.1!2d27.72!3d38.5!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzjCsDMwJzAwLjAiTiAyN8KwNDMnMTIuMCJF!5e0!3m2!1str!2str!4v1700000000000"
+                width="100%"
+                height="100%"
+                style={{ border: 0 }}
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                title="Yeşil Vadi Evleri konum haritası"
+              />
+            </div>
+
+            <div className="bg-brand-sandLight p-8 flex flex-col justify-center">
+              <div className="w-12 h-12 bg-brand-forest flex items-center justify-center mb-6">
+                <MapPin className="w-6 h-6 text-brand-copper" />
+              </div>
+              <div className="text-xs uppercase tracking-widest text-brand-copper font-semibold mb-2">
+                Proje Adresi
+              </div>
+              <h3 className="font-serif text-2xl text-brand-forest mb-4 leading-tight">
+                Turgutlu, Manisa
+              </h3>
+              <p className="text-sm text-brand-ink/70 leading-relaxed mb-6">
+                Şehir merkezinin hemen yanı başında, ormanın içinde. Turgutlu'ya
+                2 dakika, İzmir ve Manisa'ya 30 dakika.
+              </p>
+              <a
+                href="https://maps.google.com/?q=Turgutlu+Manisa"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm font-semibold text-brand-copper hover:text-brand-copperDark uppercase tracking-wider"
+              >
+                Yol Tarifi Al →
+              </a>
+            </div>
           </div>
         </div>
       </div>

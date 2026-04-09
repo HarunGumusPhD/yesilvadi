@@ -5,9 +5,9 @@ import { Menu, X } from 'lucide-react';
 
 const links = [
   { href: '#proje', label: 'Proje' },
-  { href: '#daireler', label: 'Daireler' },
+  { href: '#galeri', label: 'Galeri' },
+  { href: '#daireler', label: 'Kat Planları' },
   { href: '#konum', label: 'Konum' },
-  { href: '#fiyat', label: 'Fiyat' },
   { href: '#sss', label: 'SSS' },
   { href: '#iletisim', label: 'İletişim' }
 ];

@@ -1,12 +1,9 @@
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
 import ValueProps from '@/components/ValueProps';
-import ProjectFacts from '@/components/ProjectFacts';
-import UnitTypes from '@/components/UnitTypes';
+import Gallery from '@/components/Gallery';
+import FloorPlans from '@/components/FloorPlans';
 import Location from '@/components/Location';
-import Lifestyle from '@/components/Lifestyle';
-import Pricing from '@/components/Pricing';
-import Heritage from '@/components/Heritage';
 import About from '@/components/About';
 import FAQ from '@/components/FAQ';
 import LeadForm from '@/components/LeadForm';
@@ -19,12 +16,9 @@ export default function HomePage() {
       <Navbar />
       <Hero />
       <ValueProps />
-      <ProjectFacts />
-      <UnitTypes />
+      <Gallery />
+      <FloorPlans />
       <Location />
-      <Lifestyle />
-      <Heritage />
-      <Pricing />
       <About />
       <FAQ />
       <LeadForm />
